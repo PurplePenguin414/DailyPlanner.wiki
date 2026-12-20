@@ -1,4 +1,3 @@
-# Updating
 
 ```
 git pull
