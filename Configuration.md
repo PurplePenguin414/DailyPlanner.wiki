@@ -1,4 +1,3 @@
-# Configuration
 
 All settings live in `.env`. Copy `.env.example` and see it for the full list. The ones that matter most:
 
@@ -14,6 +13,6 @@ All settings live in `.env`. Copy `.env.example` and see it for the full list. T
 
 Google Calendar sync needs OAuth credentials from your own Google Cloud project; see `.env.example` for the variable names.
 
-## Time zone
+# Time zone
 
 Set `TZ` / the app's time-zone setting to your own zone. "Today" in the schedule, the widgets and the pings all depend on it.
