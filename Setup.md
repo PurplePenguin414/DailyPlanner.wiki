@@ -1,11 +1,9 @@
-# Setup
-
-## Requirements
+# Requirements
 
 - A server or computer with Docker and Docker Compose v2 (`docker compose`)
 - An HTTPS reverse proxy if you will use it away from your own machine
 
-## Steps
+# Steps
 
 1. Clone the repository and open the folder.
 2. Create your settings file without overwriting an existing one:
@@ -24,6 +22,6 @@
    You should see the app report that it is running on its port. If you did not set a Discord webhook, expect a note that job pings are disabled; that is normal.
 6. Open it in a browser and log in.
 
-## If it talks to other apps
+# If it talks to other apps
 
 Containers that call each other (the dashboard reading this app's tasks, this app reading the health tracker) must be on a shared Docker network and address each other by container name and internal port, not by the host-mapped port. Put the network in an untracked `docker-compose.override.yml` so a `git pull` never removes it. See [[Integrations]].
