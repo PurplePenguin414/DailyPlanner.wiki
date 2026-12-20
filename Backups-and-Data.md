@@ -1,4 +1,3 @@
-# Backups and Data
 
 All data is in a SQLite database inside the mounted data folder. **Do not copy the live `.db` file.** A copy taken while the app is writing can be corrupt.
 
