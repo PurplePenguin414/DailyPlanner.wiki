@@ -1,4 +1,3 @@
-# Security
 
 See `SECURITY.md` in the repository for how to report a problem.
 
