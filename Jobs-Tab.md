@@ -1,24 +1,32 @@
+A job-search tracker inside the planner. It adds two tables, `jobs` and `job_calls`, and changes nothing else.
 
-A job-search tracker that lives inside the planner instead of as its own app. A separate tracker would sit unused; inside the planner, follow-ups appear in the views you already open.
+## Jobs
 
-# Jobs
+Fields: company (required), role, status, applied on, apply by (for saved jobs), posting link, pay range, found on, company notes, notes, why it ended, and a follow-up date with an optional time.
 
-Per job: company, role, status (saved, applied, interviewing, waiting, offer, rejected, withdrawn), applied date, apply-by date, posting link, pay range, source, company notes, notes, why it ended, and an optional follow-up date and time with quick chips (+3 days, +1 week, +2 weeks, Clear).
+- **Status:** saved, applied, interviewing, waiting, offer, rejected, withdrawn.
+- Setting a status other than saved fills in today's date as the applied date if none is set.
+- Follow-up quick chips: +3 days, +1 week, +2 weeks.
+- A follow-up only counts for applied, interviewing, waiting and offer jobs.
+- Filters: **Open** (default), **Needs follow-up** (due today or earlier), **Closed**, **All**, **Calls**. A search box filters the list.
+- Overdue follow-ups are marked, and jobs with a ping turned on show a bell.
 
-Filters: Open, Needs follow-up, Closed, All, Calls. There is a search box. Delete is two-tap.
+## Calls
 
-# Calls log
+The **Calls** filter inside the same tab. Fields: contact name (required), company, phone, email, call date and optional time, what was said, next step with a date and optional time, a done flag, an optional ping, and an optional link to a job. A job's own page lists the calls linked to it.
 
-The **Calls** filter inside the Jobs tab (no extra tab). Per call: contact, company, phone, email, date, what was said, next step with a date and optional time, an optional ping, a done flag, and an optional link to a job (the call also appears inside that job).
+## Where dated items show up
 
-# Where dated items show up
+- Day, Week and Month views
+- The Today widget: follow-ups due, apply-by today, call next steps due, and calls today
+- The calendar feed: follow-ups ("Follow up: Company"), apply-by dates, scheduled calls, and call next steps. Timed ones appear at their time.
+- The Recent Jobs widget
 
-Follow-ups, apply-by dates and call next steps appear in the Day, Week and Month views, the Today widget, the iCal feed (as all-day events) and a Recent Jobs iOS widget.
+## Discord pings (optional, opt-in)
 
-# Discord pings
-
-- Opt-in per item: nothing pings unless **Ping me on Discord** is ticked.
-- Sent once, on the due date, at 8:00 AM in `JOBS_TIMEZONE`.
-- An item is marked sent only after Discord accepts it, so a failed send retries.
-- Overdue items are not re-pinged.
-- Use a dedicated channel via `DISCORD_JOBS_WEBHOOK_URL`.
+- Nothing pings unless **ping** is ticked on that job or call.
+- The check runs once at start-up and then every day at 8:00 AM in `JOBS_TIMEZONE`.
+- A job pings once, on its follow-up date, only for applied, interviewing, waiting and offer. A call pings on its next-step date if the step is not done.
+- An item is marked as sent only after Discord accepts the message, so a failed send is tried again on the next run.
+- Overdue items are not pinged again.
+- Set `DISCORD_JOBS_WEBHOOK_URL` to a dedicated channel's webhook.
